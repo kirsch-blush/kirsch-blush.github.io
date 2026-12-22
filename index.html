@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirschy's cozy corner</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap");
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: #7a2e4d;
+    font-family: "Pixelify Sans", monospace; font-size: 17px;
+    /* To use your own wallpaper: background: url("wallpaper.png"); */
+    background-color: #ffeef4;
+    background-image:
+      radial-gradient(#ffc2d4 3px, transparent 4px),
+      radial-gradient(#ffd9e5 7px, transparent 8px);
+    background-size: 44px 44px, 110px 110px;
+  }
+  header { text-align: center; padding: 28px 12px 0; }
+  h1 { margin: 0; font-size: 56px; color: #fb6f92; text-shadow: 3px 3px 0 #fff; }
+  header p { margin: 4px 0; }
+  main { position: relative; max-width: 900px; height: 640px; margin: 20px auto; }
+  .win {
+    position: absolute; width: 270px; background: #fff;
+    border: 2px solid #c9557a; box-shadow: 5px 5px 0 #f4a9c0;
+  }
+  .bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 4px 8px; background: #ff8fab; color: #fff;
+    cursor: move; user-select: none; touch-action: none;
+  }
+  button {
+    font: inherit; color: #7a2e4d; background: #ffd9e5;
+    border: 2px solid #c9557a; cursor: pointer;
+  }
+  .bar button { line-height: 1; padding: 1px 7px; }
+  .body { padding: 12px 14px; }
+  .body p { margin: 0 0 8px; }
+  #die {
+    display: block; margin: 0 auto 8px; width: 96px; height: 104px; border: 0;
+    font-size: 30px; background: #ff8fab; color: #fff;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  #result { text-align: center; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 0 12px 24px; }
+  @media (max-width: 940px) {
+    main { height: auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .win { position: static; width: min(92vw, 340px); }
+    .bar { cursor: default; touch-action: auto; }
+  }
+  .win[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kirschy</h1>
+  <p>˖ ݁𖥔 brewing cute apps &amp; rolling for initiative ₊˚⊹♡</p>
+</header>
+
+<main>
+  <section class="win" id="about" style="left:20px; top:20px">
+    <div class="bar">about.exe <button aria-label="close">x</button></div>
+    <div class="body">
+      <p>hii, welcome to my cozy corner ♡</p>
+      <p>Kirschy<br>coding on vibes, tea, and nat 20s</p>
+    </div>
+  </section>
+
+  <section class="win" id="dice" style="left:320px; top:70px">
+    <div class="bar">d20.exe <button aria-label="close">x</button></div>
+    <div class="body">
+      <button id="die">20</button>
+      <p id="result" aria-live="polite">click to roll your fortune</p>
+    </div>
+  </section>
+
+  <section class="win" id="sheet" style="left:620px; top:20px">
+    <div class="bar">character.exe <button aria-label="close">x</button></div>
+    <div class="body">
+      <p>class: cozy code bard</p>
+      <p>alignment: chaotic cute</p>
+      <p>weapon: a very pink keyboard</p>
+      <p>potion: tea</p>
+    </div>
+  </section>
+
+  <section class="win" id="spells" style="left:100px; top:320px">
+    <div class="bar">spellbook.exe <button aria-label="close">x</button></div>
+    <div class="body">
+      <p>˚ʚ♡ɞ˚ Unity and C#</p>
+      <p>˚ʚ♡ɞ˚ JavaScript and Vue.js</p>
+      <p>˚ʚ♡ɞ˚ PHP and WordPress</p>
+      <p>˚ʚ♡ɞ˚ Blender</p>
+    </div>
+  </section>
+
+  <section class="win" id="brew" style="left:480px; top:360px">
+    <div class="bar">brewing.exe <button aria-label="close">x</button></div>
+    <div class="body">
+      <p>cute little apps<br>♡♡♡♡♡♡♢♢♢♢</p>
+      <p>chaotic cozy d&amp;d tools<br>♡♡♡♡♢♢♢♢♢♢</p>
+    </div>
+  </section>
+</main>
+
+<nav aria-label="open windows"></nav>
+
+<script>
+  const nav = document.querySelector("nav");
+  let top_ = 1;
+
+  document.querySelectorAll(".win").forEach((win) => {
+    const bar = win.querySelector(".bar");
+    const open = document.createElement("button");
+    open.textContent = "♡ " + win.id;
+    open.onclick = () => { win.hidden = false; win.style.zIndex = ++top_; };
+    nav.append(open);
+    bar.querySelector("button").onclick = () => { win.hidden = true; };
+
+    bar.addEventListener("pointerdown", (e) => {
+      if (e.target.tagName === "BUTTON" || matchMedia("(max-width: 940px)").matches) return;
+      const x = e.clientX - win.offsetLeft;
+      const y = e.clientY - win.offsetTop;
+      win.style.zIndex = ++top_;
+      bar.setPointerCapture(e.pointerId);
+      bar.onpointermove = (m) => {
+        win.style.left = m.clientX - x + "px";
+        win.style.top = m.clientY - y + "px";
+      };
+      bar.onpointerup = bar.onpointercancel = () => { bar.onpointermove = null; };
+    });
+  });
+
+  const die = document.getElementById("die");
+  die.onclick = () => {
+    const n = Math.floor(Math.random() * 20) + 1;
+    die.textContent = n;
+    document.getElementById("result").textContent =
+      n === 20 ? "NAT 20! today is yours ♡" :
+      n === 1 ? "nat 1... make some tea and try again" :
+      n >= 11 ? "a lovely day to build something" :
+      "a cozy rest day is calling";
+  };
+</script>
+</body>
+</html>
